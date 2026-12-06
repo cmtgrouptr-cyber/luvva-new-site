@@ -3461,7 +3461,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 </div>
 </div>
-<a class="luvva-world-button" href="#" aria-disabled="true" title="Coming soon"><span class="luvva-world-en">LUVVA WORLD</span><span class="luvva-world-ar">عالم <span class="cmt-latin-mark">LUVVA</span></span></a>
+<a class="luvva-world-button" href="luvva-pets-ar.pdf" title="LUVVA PETS"><span class="luvva-world-en">LUVVA PETS</span><span class="luvva-world-ar"> LUVVA PETS</span></a>
 <a class="cmt-button" href="about-cmt.html"><span class="cmt-story-en">CMT Story</span><span class="cmt-story-ar">قصة <span class="cmt-latin-mark">CMT</span></span></a>
 <button aria-controls="mainNav" aria-expanded="false" aria-label="Open menu" class="menu-toggle" id="menuToggle">
 <span></span><span></span><span></span>
@@ -5795,7 +5795,7 @@ a.luvva-world-button::after{content:""!important;position:absolute!important;lef
 @media(max-width:900px){html[lang="ar"] #investor-brief .luvva-pitch-deck-media{transform:translateX(-50%)!important}}
 </style>
 <script id="luvva064-world-placeholder">
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.luvva-world-button');if(a){e.preventDefault();}});
+//document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.luvva-world-button');if(a){e.preventDefault();}});
 </script>
 
 <style id="luvva065-header-pitch-final-polish">
@@ -5974,7 +5974,7 @@ a.cmt-button::after{
    var investor=nav.querySelector('a.investor-button');
    if(cmt && cmt.parentNode!==nav) nav.appendChild(cmt);
    if(world && world.parentNode!==nav) nav.appendChild(world);
-   /* Exact visual order, left -> right: Contact ... Investor, LUVVA World ... Home, CMT Story. */
+   /* Exact visual order, left -> right: Contact ... Investor, LUVVA PETS ... Home, CMT Story. */
    var wanted=[
      contact,
      nav.querySelector('a[href="#partnership"]'),
@@ -5990,7 +5990,7 @@ a.cmt-button::after{
    wanted.forEach(function(el){if(el)nav.appendChild(el)});
    var ar=document.documentElement.lang==='ar';
    if(cmt)cmt.innerHTML=ar?'قصة <span class="cmt-latin-mark">CMT</span>':'CMT Story';
-   if(world)world.innerHTML=ar?'عالم <span class="cmt-latin-mark">LUVVA</span>':'LUVVA WORLD';
+   if(world)world.innerHTML=ar?' LUVVA PETS':'LUVVA PETS';
  }
  fixNav();
  document.addEventListener('DOMContentLoaded',fixNav);
@@ -6030,7 +6030,7 @@ a.cmt-button::after{
   var domOrder=ar?logical.slice().reverse():logical;
   domOrder.forEach(function(el){nav.appendChild(el)});
   if(cmt)cmt.innerHTML=ar?'قصة <span class="cmt-latin-mark">CMT</span>':'CMT STORY';
-  if(world)world.innerHTML=ar?'عالم <span class="cmt-latin-mark">LUVVA</span>':'LUVVA WORLD';
+  if(world)world.innerHTML=ar?' LUVVA PETS':'LUVVA PETS';
  }
  function run(){arrange();setTimeout(arrange,30);}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
