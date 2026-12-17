@@ -321,8 +321,8 @@ html.luvva-story-return-prepaint #luvvaAuthBackdrop{display:none!important;visib
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="style.css?v=20260728-5-tr" rel="stylesheet">
-<link rel="stylesheet" href="turkish-localization.css?v=2">
-<script src="turkish-localization.js?v=2"></script>
+<link rel="stylesheet" href="turkish-localization.css?v=3">
+<script src="turkish-localization.js?v=3"></script>
 <link href="mobile-ui.css?v=20260829-3-tr" rel="stylesheet">
 <script defer src="ui-sound.js?v=20260829-3"></script>
 <!-- LUVVA V3 single-file styles -->
@@ -3570,7 +3570,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
   <div class="luvva-pitch-deck-entry" id="pitch-deck-entry">
     <button class="luvva-pitch-deck-key" id="luvvaPitchDeckKey" type="button" aria-expanded="false" aria-controls="luvvaPitchDeckMedia">
-      <span class="luvva-pitch-deck-key-en" lang="en">Play Pitch Deck</span><span class="luvva-tr-video-note" lang="tr"> (orijinal video)</span>
+      <span class="luvva-pitch-deck-key-en" lang="en">Play Pitch Deck</span>
       <span class="luvva-pitch-deck-key-ar" lang="ar">تشغيل العرض</span>
       <span class="luvva-pitch-deck-arrow" aria-hidden="true">↓</span>
     </button>
@@ -5640,7 +5640,22 @@ html:is([lang="en"],[lang="tr"]) #investor-brief .investor-brief-en{justify-self
     "Contact":"تواصل معنا",
     "Investor Brief":"ملف المستثمر",
     "CMT Story":"قصة CMT",
-    "Logout":"تسجيل الخروج"
+    "Logout":"تسجيل الخروج",
+    "LUVVA SECURE ACCESS":"الدخول الآمن إلى LUVVA",
+    "Welcome to a more human future.":"مرحباً بكم في مستقبل أكثر إنسانية.",
+    "A protected entrance to LUVVA — where identity, trust and human-centred intelligence meet.":"مدخل آمن إلى لوفا، حيث تلتقي الهوية والثقة والذكاء المتمحور حول الإنسان.",
+    "Continue with Business Email":"المتابعة بالبريد الإلكتروني المهني",
+    "Continue with Google":"المتابعة باستخدام Google",
+    "Continue with WhatsApp":"المتابعة باستخدام WhatsApp",
+    "Continue with WeChat":"المتابعة باستخدام WeChat",
+    "PAUSED":"متوقف مؤقتاً",
+    "SECURE":"دخول",
+    "ACCESS":"آمن",
+    "Verified identity • Private session • Secure access":"هوية موثقة • جلسة خاصة • دخول آمن",
+    "ENTERPRISE-GRADE AUTHENTICATION":"مصادقة آمنة بمعايير المؤسسات",
+    "Your privacy, identity, and trust are protected every step of the way.":"نحمي خصوصيتك وهويتك وثقتك في كل خطوة.",
+    "Welcome":"مرحباً",
+    "Where Technology Meets Humanity.":"حيث تلتقي التكنولوجيا بالإنسانية."
   };
   const EN = Object.fromEntries(Object.entries(AR).map(([en,ar])=>[ar,en]));
   let currentLang = ["Arabic","Turkish"].includes(localStorage.getItem("luvva_language")) ? localStorage.getItem("luvva_language") : "English";
@@ -5658,6 +5673,27 @@ html:is([lang="en"],[lang="tr"]) #investor-brief .investor-brief-en{justify-self
     }
   }
 
+  // Stable labels survive late navigation-icon scripts that reconstruct the DOM.
+  const navLabels={
+    "#home":["Home","الرئيسية","Ana Sayfa"],
+    "#vision":["Vision","الرؤية","Vizyon"],
+    "#ecosystem":["Ecosystem","المنظومة","Ekosistem"],
+    "#human-centered":["Who We Serve","من نخدم","Kime Hizmet Ediyoruz?"],
+    "#legacy":["Core Values","قيمنا الأساسية","Temel Değerler"],
+    "#partnership":["Partnership","الشراكة","İş Birliği"],
+    "#investor-brief":["Investor Brief","ملف المستثمر","Yatırımcı Dosyası"],
+    "#contact":["Contact","تواصل معنا","İletişim"]
+  };
+  function syncNavLabels(lang){
+    const pos=lang==="Arabic"?1:lang==="Turkish"?2:0;
+    for(const [href,names] of Object.entries(navLabels)){
+      const a=document.querySelector('#mainNav a[href="'+href+'"]');
+      if(!a)continue;
+      const label=a.querySelector(".luvva-nav-label")||a;
+      if(label.textContent!==names[pos])label.textContent=names[pos];
+    }
+  }
+
   function applyLanguage(lang){
     if(window.luvvaTurkish)window.luvvaTurkish.restore();
     currentLang=lang;
@@ -5667,6 +5703,8 @@ html:is([lang="en"],[lang="tr"]) #investor-brief .investor-brief-en{justify-self
     document.documentElement.dir=arabic?"rtl":"ltr";
 
     if(arabic) translateExact(AR); else translateExact(EN);
+    syncNavLabels(lang);
+    document.title=lang==="Turkish"?"LUVVA · Güvenli Erişim":arabic?"LUVVA · الدخول الآمن":"LUVVA V4 • Secure Gateway Professional Edition • V4";
 
     const code=document.getElementById("languageCode");
     if(code) code.textContent=arabic?"AR":lang==="Turkish"?"TR":"EN";
