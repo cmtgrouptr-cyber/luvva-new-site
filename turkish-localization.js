@@ -76,6 +76,7 @@ const dict={
  "Verification is completed securely by your selected provider. LUVVA never stores verification codes.": "Doğrulama seçtiğiniz sağlayıcı tarafından güvenli şekilde tamamlanır. LUVVA doğrulama kodlarını saklamaz.",
  "Logout": "Çıkış",
  "CMT Story": "CMT'nin Hikâyesi",
+ "CMT STORY": "CMT'nin Hikâyesi",
  "Home": "Ana Sayfa",
  "Vision": "Vizyon",
  "Ecosystem": "Ekosistem",
