@@ -216,7 +216,7 @@
     white-space: normal !important;
   }
 
-  html[lang="en"] #siteHeader #mainNav {
+  html:is([lang="en"],[lang="tr"]) #siteHeader #mainNav {
     direction: ltr !important;
   }
 

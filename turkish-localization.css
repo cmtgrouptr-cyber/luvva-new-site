@@ -1,0 +1,28 @@
+.luvva-tr-artwork{display:none!important}
+html[lang="tr"] .image-section .luvva-tr-artwork{display:block!important;width:min(100%,1100px);box-sizing:border-box;margin:0 auto 16px;padding:clamp(16px,3vw,32px);color:#5f1d2c;background:#fff7e9;border:1px solid #d7b375;border-radius:16px;text-align:left;line-height:1.6;font-family:Montserrat,Arial,sans-serif}
+html[lang="tr"] .luvva-tr-artwork h2{font-size:clamp(20px,4vw,34px);margin:0 0 12px;color:#79531f}
+html[lang="tr"] .luvva-tr-artwork p{margin:8px 0;font-size:clamp(14px,2vw,17px)}
+html[lang="tr"] #siteHeader #mainNav>a{overflow-wrap:anywhere!important;word-break:normal!important}
+.luvva-gateway-language{display:flex;justify-content:center;gap:8px;margin:0 auto 14px;flex-wrap:wrap}.luvva-gateway-language button{background:transparent;color:#f9ead0;border:1px solid #a47c39;border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:12px}.luvva-gateway-language button:focus-visible{outline:2px solid #fff1a8}
+html[lang="tr"] main>section.active-section.image-section{height:auto!important;min-height:0!important;overflow:visible!important}
+
+/* Türkçe metin, özgün görsellerin yazısız orta bölümü ve erişilebilir orijinal referans. */
+html[lang="tr"] .image-section.luvva-tr-ready > img{display:none!important}
+html[lang="tr"] .image-section .luvva-tr-artwork{width:min(calc(100% - 24px),1100px);margin:16px auto 28px;padding:clamp(16px,3vw,36px);background:linear-gradient(160deg,#fffdf5,#f5e8cf);box-shadow:0 10px 36px #573b2314;border:1px solid #d9b979;border-radius:20px}
+html[lang="tr"] .luvva-tr-artwork h1{font-size:clamp(25px,4.2vw,45px);line-height:1.15;margin:0 0 10px;color:#6f2835;letter-spacing:-.025em}
+html[lang="tr"] .luvva-tr-artwork .luvva-tr-intro{font-size:clamp(16px,2vw,21px);color:#785720;margin:0 0 18px}
+.luvva-tr-visual{width:100%;background-repeat:no-repeat;border-radius:14px;border:1px solid #d9ba80;background-color:#f4e5c8;margin-bottom:20px}
+#home .luvva-tr-visual{aspect-ratio:4.7;background-size:100% auto;background-position:50% 68%}
+#vision .luvva-tr-visual{aspect-ratio:2.35;background-size:145% auto;background-position:50% 56%}
+#ecosystem .luvva-tr-visual{aspect-ratio:1.38;max-width:320px;margin-inline:auto;background-size:500% auto;background-position:50% 52%}
+#human-centered .luvva-tr-visual{aspect-ratio:2.2;background-size:141% auto;background-position:50% 53%}
+#legacy .luvva-tr-visual{aspect-ratio:1.13;max-width:490px;margin-inline:auto;background-size:205% auto;background-position:50% 8%}
+.luvva-tr-points{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.luvva-tr-points>div{background:#ffffffb8;border:1px solid #d8bf8e;padding:15px;border-radius:12px}
+html[lang="tr"] .luvva-tr-artwork .luvva-tr-points h2{font-size:clamp(16px,2vw,19px);margin:0 0 5px;line-height:1.3;color:#7a4c20}
+html[lang="tr"] .luvva-tr-artwork .luvva-tr-points p{margin:0;color:#5b3732;font-size:14px}
+html[lang="tr"] .luvva-tr-artwork .luvva-tr-closing{margin:18px 0 8px;padding:15px 0 5px;border-top:1px solid #cfac6b;font-weight:650}
+.luvva-tr-original{margin-top:16px;padding-top:12px;border-top:1px solid #d9ba80;font-size:13px;color:#785720}
+.luvva-tr-original summary{cursor:pointer;font-weight:600}
+html[lang="tr"] .image-section .luvva-tr-original img{width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin-top:12px!important;object-fit:contain!important;border-radius:10px}
+

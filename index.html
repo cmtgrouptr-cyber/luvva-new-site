@@ -259,6 +259,9 @@ try{
   if(__luvvaSavedLanguage==="Arabic"){
     document.documentElement.lang="ar";
     document.documentElement.dir="rtl";
+  }else if(__luvvaSavedLanguage==="Turkish"){
+    document.documentElement.lang="tr";
+    document.documentElement.dir="ltr";
   }else{
     document.documentElement.lang="en";
     document.documentElement.dir="ltr";
@@ -317,8 +320,10 @@ html.luvva-story-return-prepaint #luvvaAuthBackdrop{display:none!important;visib
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="style.css?v=20260728-5" rel="stylesheet">
-<link href="mobile-ui.css?v=20260829-3" rel="stylesheet">
+<link href="style.css?v=20260728-5-tr" rel="stylesheet">
+<link rel="stylesheet" href="turkish-localization.css?v=3">
+<script src="turkish-localization.js?v=3"></script>
+<link href="mobile-ui.css?v=20260829-3-tr" rel="stylesheet">
 <script defer src="ui-sound.js?v=20260829-3"></script>
 <!-- LUVVA V3 single-file styles -->
 <style id="luvva-v3-styles">
@@ -2989,9 +2994,9 @@ html[lang="ar"] .logout-button{
 
 
 <style id="luvva022-english-key-fit">
-html[lang="en"] .main-nav a,
-html[lang="en"] a.cmt-button,
-html[lang="en"] .investor-button{
+html:is([lang="en"],[lang="tr"]) .main-nav a,
+html:is([lang="en"],[lang="tr"]) a.cmt-button,
+html:is([lang="en"],[lang="tr"]) .investor-button{
   width:max-content!important;
   min-width:0!important;
   max-width:none!important;
@@ -3110,10 +3115,10 @@ html[lang="ar"] .luvva-company-contact-list p > a{
 
 <style id="luvva056-header-retouches">
 /* 056 — keep ALL existing button shadows exactly as they are; add only a thin luxury accent below them. */
-html[lang="en"] .main-nav a,
-html[lang="en"] a.cmt-button,
-html[lang="en"] .investor-button{font-weight:650!important;}
-html[lang="en"] .cmt-button .cmt-latin-mark{margin-inline-start:.28em!important;}
+html:is([lang="en"],[lang="tr"]) .main-nav a,
+html:is([lang="en"],[lang="tr"]) a.cmt-button,
+html:is([lang="en"],[lang="tr"]) .investor-button{font-weight:650!important;}
+html:is([lang="en"],[lang="tr"]) .cmt-button .cmt-latin-mark{margin-inline-start:.28em!important;}
 .main-nav a,a.cmt-button,.investor-button{position:relative!important;}
 .main-nav a::after,a.cmt-button::after,.investor-button::after{
   content:""!important;position:absolute!important;z-index:9!important;left:14%!important;right:14%!important;bottom:-4px!important;height:1.5px!important;
@@ -3236,6 +3241,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <p class="luvva-v3-subtitle">
         A protected entrance to LUVVA — where identity, trust and human-centred intelligence meet.
       </p>
+<div class="luvva-gateway-language" aria-label="Dil / Language"><button type="button" data-gateway-language="English">English</button><button type="button" data-gateway-language="Arabic">العربية</button><button type="button" data-gateway-language="Turkish">Türkçe</button></div>
 <div aria-label="Sign-in options" class="luvva-v3-providers">
 <button data-luvva-v3-provider="Business Email" type="button">
 <span aria-hidden="true" class="luvva-v3-provider-icon luvva-v5-business-icon">
@@ -3461,7 +3467,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 </div>
 </div>
-<a class="luvva-world-button" href="luvva-pets-ar.pdf" onclick="this.href=document.documentElement.lang==='ar'?'luvva-pets-ar.pdf':'luvva-pets-en.pdf'" title="LUVVA PETS"><span class="luvva-world-en">LUVVA PETS</span><span class="luvva-world-ar"> LUVVA PETS</span></a>
+<a class="luvva-world-button" href="luvva-pets-ar.pdf" onclick="this.href=document.documentElement.lang==='ar'?'luvva-pets-ar.pdf':document.documentElement.lang==='tr'?'luvva-pets-tr.html':'luvva-pets-en.pdf'" title="LUVVA PETS"><span class="luvva-world-en">LUVVA PETS</span><span class="luvva-world-ar"> LUVVA PETS</span></a>
 <a class="cmt-button" href="about-cmt.html"><span class="cmt-story-en">CMT Story</span><span class="cmt-story-ar">قصة <span class="cmt-latin-mark">CMT</span></span></a>
 <button aria-controls="mainNav" aria-expanded="false" aria-label="Open menu" class="menu-toggle" id="menuToggle">
 <span></span><span></span><span></span>
@@ -3883,7 +3889,7 @@ document.addEventListener('DOMContentLoaded',function(){
           const selectedLanguage =
             button.dataset.language;
 
-          if (selectedLanguage === "English") {
+          if (selectedLanguage === "English" || selectedLanguage === "Turkish") {
             languageCode.textContent = button.dataset.code;
           } else if (selectedLanguage === "Arabic") {
             languageCode.textContent = button.dataset.code;
@@ -5520,8 +5526,8 @@ document.addEventListener('DOMContentLoaded',function(){
 #partnership .partnership-ar{display:none!important}
 html[lang="ar"] #partnership .partnership-en{display:none!important}
 html[lang="ar"] #partnership .partnership-ar{display:block!important}
-html[lang="en"] #partnership .partnership-en{display:block!important}
-html[lang="en"] #partnership .partnership-ar{display:none!important}
+html:is([lang="en"],[lang="tr"]) #partnership .partnership-en{display:block!important}
+html:is([lang="en"],[lang="tr"]) #partnership .partnership-ar{display:none!important}
 @media(max-width:1050px){
   #partnership.partnership-section{
     grid-template-columns:minmax(270px,39%) minmax(500px,61%)!important;
@@ -5555,10 +5561,10 @@ html[lang="en"] #partnership .partnership-ar{display:none!important}
 
 <style id="luvva032-investor-and-en-direction">
 /* 032 — English Partnership direction + live Investor Brief. Arabic Partnership remains unchanged. */
-html[lang="en"] #partnership.partnership-section{grid-template-areas:"copy visual"!important}
-html[lang="en"] #partnership .partnership-en{direction:ltr!important;text-align:left!important;justify-self:start!important;margin:0 auto 0 0!important}
-html[lang="en"] #partnership .partnership-closing{padding:0 0 0 18px!important;border-left:3px solid rgba(174,115,35,.68)!important;border-right:0!important}
-html[lang="en"] #partnership .actions{justify-content:flex-start!important}
+html:is([lang="en"],[lang="tr"]) #partnership.partnership-section{grid-template-areas:"copy visual"!important}
+html:is([lang="en"],[lang="tr"]) #partnership .partnership-en{direction:ltr!important;text-align:left!important;justify-self:start!important;margin:0 auto 0 0!important}
+html:is([lang="en"],[lang="tr"]) #partnership .partnership-closing{padding:0 0 0 18px!important;border-left:3px solid rgba(174,115,35,.68)!important;border-right:0!important}
+html:is([lang="en"],[lang="tr"]) #partnership .actions{justify-content:flex-start!important}
 
 #investor-brief.investor-brief-section{
  direction:ltr;position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
@@ -5586,8 +5592,8 @@ html[lang="en"] #partnership .actions{justify-content:flex-start!important}
 #investor-brief .investor-request{display:inline-flex;margin-top:16px;min-height:48px;align-items:center;justify-content:center;padding:10px 24px;border-radius:13px;background:linear-gradient(180deg,#f2d99d,#d3a052 54%,#bd8132);border:1px solid #9d6a25;color:#4a301a;text-decoration:none;font-weight:800;box-shadow:0 7px 15px rgba(91,58,24,.18),inset 0 1px 0 rgba(255,255,255,.76)}
 #investor-brief .investor-brief-visual{grid-area:visual;justify-self:center;width:min(100%,430px);display:flex;justify-content:center;filter:drop-shadow(0 12px 18px rgba(93,59,22,.18))}
 #investor-brief .investor-brief-visual img{display:block;width:100%;height:auto;max-height:690px;object-fit:contain;border-radius:3px}
-#investor-brief .investor-brief-ar{display:none}html[lang="ar"] #investor-brief .investor-brief-en{display:none}html[lang="ar"] #investor-brief .investor-brief-ar{display:block}html[lang="en"] #investor-brief .investor-brief-en{display:block}html[lang="en"] #investor-brief .investor-brief-ar{display:none}
-html[lang="en"] #investor-brief.investor-brief-section{grid-template-areas:"copy visual"}
+#investor-brief .investor-brief-ar{display:none}html[lang="ar"] #investor-brief .investor-brief-en{display:none}html[lang="ar"] #investor-brief .investor-brief-ar{display:block}html:is([lang="en"],[lang="tr"]) #investor-brief .investor-brief-en{display:block}html:is([lang="en"],[lang="tr"]) #investor-brief .investor-brief-ar{display:none}
+html:is([lang="en"],[lang="tr"]) #investor-brief.investor-brief-section{grid-template-areas:"copy visual"}
 @media(max-width:900px){#investor-brief.investor-brief-section{grid-template-columns:1fr;grid-template-areas:"copy" "visual"!important;padding:54px 24px 68px;gap:28px}#investor-brief .investor-brief-copy{max-width:760px;margin:auto}#investor-brief .investor-brief-visual{width:min(82%,390px)}}
 @media(max-width:560px){#investor-brief.investor-brief-section{padding-inline:18px}#investor-brief .investor-points article{gap:10px}#investor-brief .investor-request{width:100%;text-align:center}}
 </style>
@@ -5602,11 +5608,11 @@ html[lang="en"] #investor-brief.investor-brief-section{grid-template-areas:"copy
 html[lang="ar"] #investor-brief.investor-brief-section{grid-template-areas:"visual copy"!important;}
 html[lang="ar"] #investor-brief .investor-brief-ar{justify-self:end!important;text-align:right!important;}
 /* English: copy stays on screen-left, visual on screen-right. */
-html[lang="en"] #investor-brief.investor-brief-section{grid-template-areas:"copy visual"!important;}
-html[lang="en"] #investor-brief .investor-brief-en{justify-self:start!important;text-align:left!important;}
+html:is([lang="en"],[lang="tr"]) #investor-brief.investor-brief-section{grid-template-areas:"copy visual"!important;}
+html:is([lang="en"],[lang="tr"]) #investor-brief .investor-brief-en{justify-self:start!important;text-align:left!important;}
 @media(max-width:900px){
   html[lang="ar"] #investor-brief.investor-brief-section,
-  html[lang="en"] #investor-brief.investor-brief-section{grid-template-areas:"copy" "visual"!important;}
+  html:is([lang="en"],[lang="tr"]) #investor-brief.investor-brief-section{grid-template-areas:"copy" "visual"!important;}
 }
 </style>
 
@@ -5634,10 +5640,25 @@ html[lang="en"] #investor-brief .investor-brief-en{justify-self:start!important;
     "Contact":"تواصل معنا",
     "Investor Brief":"ملف المستثمر",
     "CMT Story":"قصة CMT",
-    "Logout":"تسجيل الخروج"
+    "Logout":"تسجيل الخروج",
+    "LUVVA SECURE ACCESS":"الدخول الآمن إلى LUVVA",
+    "Welcome to a more human future.":"مرحباً بكم في مستقبل أكثر إنسانية.",
+    "A protected entrance to LUVVA — where identity, trust and human-centred intelligence meet.":"مدخل آمن إلى لوفا، حيث تلتقي الهوية والثقة والذكاء المتمحور حول الإنسان.",
+    "Continue with Business Email":"المتابعة بالبريد الإلكتروني المهني",
+    "Continue with Google":"المتابعة باستخدام Google",
+    "Continue with WhatsApp":"المتابعة باستخدام WhatsApp",
+    "Continue with WeChat":"المتابعة باستخدام WeChat",
+    "PAUSED":"متوقف مؤقتاً",
+    "SECURE":"دخول",
+    "ACCESS":"آمن",
+    "Verified identity • Private session • Secure access":"هوية موثقة • جلسة خاصة • دخول آمن",
+    "ENTERPRISE-GRADE AUTHENTICATION":"مصادقة آمنة بمعايير المؤسسات",
+    "Your privacy, identity, and trust are protected every step of the way.":"نحمي خصوصيتك وهويتك وثقتك في كل خطوة.",
+    "Welcome":"مرحباً",
+    "Where Technology Meets Humanity.":"حيث تلتقي التكنولوجيا بالإنسانية."
   };
   const EN = Object.fromEntries(Object.entries(AR).map(([en,ar])=>[ar,en]));
-  let currentLang = localStorage.getItem("luvva_language") === "Arabic" ? "Arabic" : "English";
+  let currentLang = ["Arabic","Turkish"].includes(localStorage.getItem("luvva_language")) ? localStorage.getItem("luvva_language") : "English";
 
   function translateExact(map){
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
@@ -5652,25 +5673,49 @@ html[lang="en"] #investor-brief .investor-brief-en{justify-self:start!important;
     }
   }
 
+  // Stable labels survive late navigation-icon scripts that reconstruct the DOM.
+  const navLabels={
+    "#home":["Home","الرئيسية","Ana Sayfa"],
+    "#vision":["Vision","الرؤية","Vizyon"],
+    "#ecosystem":["Ecosystem","المنظومة","Ekosistem"],
+    "#human-centered":["Who We Serve","من نخدم","Kime Hizmet Ediyoruz?"],
+    "#legacy":["Core Values","قيمنا الأساسية","Temel Değerler"],
+    "#partnership":["Partnership","الشراكة","İş Birliği"],
+    "#investor-brief":["Investor Brief","ملف المستثمر","Yatırımcı Dosyası"],
+    "#contact":["Contact","تواصل معنا","İletişim"]
+  };
+  function syncNavLabels(lang){
+    const pos=lang==="Arabic"?1:lang==="Turkish"?2:0;
+    for(const [href,names] of Object.entries(navLabels)){
+      const a=document.querySelector('#mainNav a[href="'+href+'"]');
+      if(!a)continue;
+      const label=a.querySelector(".luvva-nav-label")||a;
+      if(label.textContent!==names[pos])label.textContent=names[pos];
+    }
+  }
+
   function applyLanguage(lang){
+    if(window.luvvaTurkish)window.luvvaTurkish.restore();
     currentLang=lang;
     localStorage.setItem("luvva_language",lang);
     const arabic=lang==="Arabic";
-    document.documentElement.lang=arabic?"ar":"en";
+    document.documentElement.lang=arabic?"ar":lang==="Turkish"?"tr":"en";
     document.documentElement.dir=arabic?"rtl":"ltr";
 
     if(arabic) translateExact(AR); else translateExact(EN);
+    syncNavLabels(lang);
+    document.title=lang==="Turkish"?"LUVVA · Güvenli Erişim":arabic?"LUVVA · الدخول الآمن":"LUVVA V4 • Secure Gateway Professional Edition • V4";
 
     const code=document.getElementById("languageCode");
-    if(code) code.textContent=arabic?"AR":"EN";
+    if(code) code.textContent=arabic?"AR":lang==="Turkish"?"TR":"EN";
 
     const cmt=document.querySelector("a.cmt-button");
     if(cmt){
       let ownerStoryBypass=false;
       try { ownerStoryBypass=sessionStorage.getItem('luvva_owner_website_bypass')==='1'; } catch (_) {}
-      const cmtBase=arabic?"about-cmt-ar.html":"about-cmt.html";
+      const cmtBase=arabic?"about-cmt-ar.html":lang==="Turkish"?"about-cmt-tr.html":"about-cmt.html";
       cmt.href=cmtBase+(ownerStoryBypass?"?luvva_owner_bypass=1":"");
-      cmt.innerHTML=arabic?'عن <span class="cmt-latin-mark">CMT</span>':'About <span class="cmt-latin-mark">CMT</span>';
+      cmt.innerHTML=arabic?'عن <span class="cmt-latin-mark">CMT</span>':lang==="Turkish"?'<span class="cmt-latin-mark">CMT</span> Hakkında':'About <span class="cmt-latin-mark">CMT</span>';
     }
 
     /* Arabic artwork: same sections and exact display geometry as English. */
@@ -5685,6 +5730,11 @@ html[lang="en"] #investor-brief .investor-brief-en{justify-self:start!important;
       const img=document.querySelector(`#${id} > img`);
       if(img) img.src=arabic?srcs[1]:srcs[0];
     });
+    const pets=document.querySelector("a.luvva-world-button");
+    if(pets)pets.href=arabic?"luvva-pets-ar.pdf":lang==="Turkish"?"luvva-pets-tr.html":"luvva-pets-en.pdf";
+    const brief=document.querySelector(".investor-request-en");
+    if(brief)brief.href=lang==="Turkish"?"executive-brief-tr.html":"executive-brief-en.html";
+    if(lang==="Turkish"&&window.luvvaTurkish)window.luvvaTurkish.apply();
   }
 
   document.addEventListener("click",function(e){
@@ -5702,11 +5752,12 @@ html[lang="en"] #investor-brief .investor-brief-en{justify-self:start!important;
 
   document.addEventListener("DOMContentLoaded",function(){
     applyLanguage(currentLang);
+    document.querySelectorAll("[data-gateway-language]").forEach(function(button){button.addEventListener("click",function(){applyLanguage(button.dataset.gatewayLanguage);});});
 
     document.querySelectorAll('#languageOptions button[data-language]').forEach(function(button){
       button.addEventListener("click",function(){
         const chosen=button.dataset.language;
-        if(chosen==="Arabic" || chosen==="English"){
+        if(chosen==="Arabic" || chosen==="English" || chosen==="Turkish"){
           applyLanguage(chosen);
         }
       });
@@ -5731,7 +5782,7 @@ html[lang="en"] #investor-brief .investor-brief-en{justify-self:start!important;
   }
   function lock(){
     if(!saved.length) capture();
-    const english=(document.documentElement.lang||'en').toLowerCase().startsWith('en');
+    const english=!((document.documentElement.lang||'en').toLowerCase().startsWith('ar'));
     saved.forEach(x=>{
       const w=x.w;
       if(!english){
@@ -5786,9 +5837,9 @@ html[lang="en"] #investor-brief .investor-brief-en{justify-self:start!important;
 /* 064 — polished header keys + Arabic pitch video alignment only. */
 a.luvva-world-button{position:relative!important;overflow:visible!important;white-space:nowrap!important;text-decoration:none!important;cursor:default}
 html[lang="ar"] .luvva-world-en{display:none!important}
-html[lang="en"] .luvva-world-ar{display:none!important}
+html:is([lang="en"],[lang="tr"]) .luvva-world-ar{display:none!important}
 html[lang="ar"] a.luvva-world-button{font-family:Tahoma,Arial,sans-serif!important;font-size:.90em!important;font-weight:600!important;letter-spacing:0!important}
-html[lang="en"] a.luvva-world-button{width:max-content!important;min-width:0!important;max-width:none!important;padding-left:18px!important;padding-right:18px!important;box-sizing:border-box!important;white-space:nowrap!important;font-weight:650!important}
+html:is([lang="en"],[lang="tr"]) a.luvva-world-button{width:max-content!important;min-width:0!important;max-width:none!important;padding-left:18px!important;padding-right:18px!important;box-sizing:border-box!important;white-space:nowrap!important;font-weight:650!important}
 a.luvva-world-button::after{content:""!important;position:absolute!important;left:16%!important;right:16%!important;bottom:-9px!important;height:2px!important;border-radius:999px!important;background:linear-gradient(90deg,transparent 0%,#641a29 14%,#8b2d3e 50%,#641a29 86%,transparent 100%)!important;box-shadow:0 1px 2px rgba(61,12,24,.42)!important;pointer-events:none!important;z-index:50!important}
 /* Shift only the OPEN Arabic pitch-deck video stage to the right; key remains untouched. */
 @media(min-width:901px){html[lang="ar"] #investor-brief .luvva-pitch-deck-media{transform:translateX(calc(-50% + 64px))!important}}
@@ -5881,7 +5932,7 @@ a.cmt-button::after{
   html[lang="ar"] #siteHeader .main-nav>a{font-size:clamp(10.5px,.75vw,13px)!important;}
   /* Contact: deliberately smaller and slightly left, without colliding with adjacent keys. */
   html[lang="ar"] #siteHeader .main-nav a[href="#contact"]{font-size:10px!important;padding-left:4px!important;padding-right:4px!important;transform:translateX(-5px)!important;}
-  html[lang="en"] #siteHeader .main-nav a[href="#contact"]{font-size:10px!important;padding-left:5px!important;padding-right:5px!important;}
+  html:is([lang="en"],[lang="tr"]) #siteHeader .main-nav a[href="#contact"]{font-size:10px!important;padding-left:5px!important;padding-right:5px!important;}
   /* Pitch media: centered inside safe side gutters in BOTH languages. */
   #investor-brief .luvva-pitch-deck-media{
     position:relative!important;left:auto!important;right:auto!important;transform:none!important;
@@ -6010,7 +6061,7 @@ a.cmt-button::after{
     line-height:1.05!important;text-align:center!important;white-space:normal!important;
     overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important;
   }
-  html[lang="en"] #siteHeader .main-nav>a{font-size:clamp(8.2px,.64vw,10.5px)!important;}
+  html:is([lang="en"],[lang="tr"]) #siteHeader .main-nav>a{font-size:clamp(8.2px,.64vw,10.5px)!important;}
   html[lang="ar"] #siteHeader .main-nav>a{font-size:clamp(10px,.72vw,12.5px)!important;white-space:normal!important;}
   #siteHeader .main-nav>a.cmt-button,#siteHeader .main-nav>a.luvva-world-button{flex:1.08 1 0!important;min-width:0!important;}
   #siteHeader .main-nav>a[href="#contact"]{min-width:0!important;max-width:none!important;padding:0 5px!important;}
@@ -6137,7 +6188,7 @@ a.cmt-button::after{
 .lpe-close{position:absolute;top:16px;right:18px;border:1px solid rgba(113,77,27,.3);background:#fff8e9;color:#6c4b1d;border-radius:999px;width:38px;height:38px;font-size:22px;cursor:pointer}
 html[dir="rtl"] .lpe-close{right:auto;left:18px}.lpe-kicker{display:inline-block;color:#9a6b22;font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:12px}.lpe-head h2{font-family:Georgia,serif;font-size:clamp(30px,4vw,48px);margin:10px 0;color:#4b3214}.lpe-head p{max-width:760px;margin:0 auto;line-height:1.8;color:#6d5a3f}
 .lpe-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:28px 30px 18px}.lpe-path{appearance:none;text-align:left;border:1px solid rgba(140,98,35,.24);background:rgba(255,255,255,.62);border-radius:20px;padding:22px 18px;min-height:180px;cursor:pointer;transition:.2s;color:#3d2d19}.lpe-path:hover{transform:translateY(-3px);border-color:#b98531;box-shadow:0 12px 28px rgba(99,66,18,.12)}.lpe-path.is-selected{border-color:#a9701f;background:#fff7e5;box-shadow:0 0 0 2px rgba(169,112,31,.16),0 14px 30px rgba(99,66,18,.14)}html[dir="rtl"] .lpe-path{text-align:right}.lpe-icon{font-size:27px;display:block;margin-bottom:13px}.lpe-path b{display:block;font-size:16px;margin-bottom:8px;color:#593b15}.lpe-path span{font-size:13px;line-height:1.65;color:#766248}.lpe-foot{padding:14px 30px 32px;text-align:center}.lpe-quote{font-family:Georgia,serif;font-size:18px;line-height:1.7;color:#60431d;margin:0 auto 18px;max-width:800px}.lpe-action{border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(135deg,#d5ad62,#9c6a20);color:#1f160a;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(118,77,19,.25);opacity:.45;pointer-events:none}.lpe-action.is-ready{opacity:1;pointer-events:auto}.lpe-hint{font-size:12px;color:#8a7659;margin-top:10px}
-.lpe-lang-ar{display:none!important}html[lang="ar"] #luvvaPartnershipExperience .lpe-lang-en{display:none!important}html[lang="ar"] #luvvaPartnershipExperience .lpe-lang-ar{display:block!important}html[lang="ar"] #luvvaPartnershipExperience .lpe-grid.lpe-lang-ar{display:grid!important}html[lang="en"] #luvvaPartnershipExperience .lpe-lang-en{display:block!important}html[lang="en"] #luvvaPartnershipExperience .lpe-grid.lpe-lang-en{display:grid!important}html[lang="en"] #luvvaPartnershipExperience .lpe-lang-ar{display:none!important}
+.lpe-lang-ar{display:none!important}html[lang="ar"] #luvvaPartnershipExperience .lpe-lang-en{display:none!important}html[lang="ar"] #luvvaPartnershipExperience .lpe-lang-ar{display:block!important}html[lang="ar"] #luvvaPartnershipExperience .lpe-grid.lpe-lang-ar{display:grid!important}html:is([lang="en"],[lang="tr"]) #luvvaPartnershipExperience .lpe-lang-en{display:block!important}html:is([lang="en"],[lang="tr"]) #luvvaPartnershipExperience .lpe-grid.lpe-lang-en{display:grid!important}html:is([lang="en"],[lang="tr"]) #luvvaPartnershipExperience .lpe-lang-ar{display:none!important}
 @media(max-width:850px){#luvvaPartnershipExperience{padding:14px 10px}.lpe-head{padding:34px 20px 20px}.lpe-grid{grid-template-columns:1fr 1fr;padding:20px 16px 12px}.lpe-path{min-height:160px;padding:17px 14px}.lpe-foot{padding:12px 18px 26px}}@media(max-width:520px){.lpe-grid{grid-template-columns:1fr}.lpe-path{min-height:auto}}
 </style>
 <div id="luvvaPartnershipExperience" aria-hidden="true">
@@ -6189,7 +6240,7 @@ html[dir="rtl"] .lpe-close{right:auto;left:18px}.lpe-kicker{display:inline-block
     animation:luvva0309GoldBreath 2.4s ease-in-out infinite!important;
   }
   html[lang="ar"] #siteHeader .luvva-lang-logout-wrap #luvvaSessionTimer{right:0!important;left:auto!important;}
-  html[lang="en"] #siteHeader .luvva-lang-logout-wrap #luvvaSessionTimer{left:0!important;right:auto!important;}
+  html:is([lang="en"],[lang="tr"]) #siteHeader .luvva-lang-logout-wrap #luvvaSessionTimer{left:0!important;right:auto!important;}
   #siteHeader .luvva-lang-logout-wrap #luvvaSessionTimer:hover,
   #siteHeader .luvva-lang-logout-wrap #luvvaSessionTimer:active{transform:none!important;}
 }
@@ -6257,7 +6308,7 @@ html[dir="rtl"] .lpe-close{right:auto;left:18px}.lpe-kicker{display:inline-block
 #investor-brief .luvva-pitch-deck-media{margin:24px auto 0;width:min(100%,1000px)}
 #investor-brief .luvva-pitch-deck-media video{display:block;width:100%;height:auto;max-height:78vh;background:#000;border-radius:14px;box-shadow:0 16px 38px rgba(62,39,18,.22)}
 html[lang="ar"] #investor-brief .luvva-pitch-deck-key-en{display:none}
-html[lang="en"] #investor-brief .luvva-pitch-deck-key-ar{display:none}
+html:is([lang="en"],[lang="tr"]) #investor-brief .luvva-pitch-deck-key-ar{display:none}
 @media(max-width:560px){#investor-brief .luvva-pitch-deck-entry{margin-top:26px}#investor-brief .luvva-pitch-deck-key{width:100%}}
 </style>
 <style id="luvva061-investor-polish">
@@ -6285,7 +6336,7 @@ html[lang="ar"] #investor-brief .luvva-pitch-deck-entry{grid-column:1}
 #investor-brief .luvva-pitch-deck-entry{grid-column:auto!important;grid-row:auto!important;margin:4px auto 0!important;width:100%!important;align-self:auto!important;justify-self:auto!important;text-align:center}
 #investor-brief .luvva-pitch-deck-media{width:min(92vw,1000px)!important;position:relative;left:50%;transform:translateX(-50%);margin-top:24px!important}
 #investor-brief .luvva-pitch-deck-key{min-width:210px}
-html[lang="ar"] #investor-brief .investor-brief-visual-wrap,html[lang="en"] #investor-brief .investor-brief-visual-wrap{gap:20px!important}
+html[lang="ar"] #investor-brief .investor-brief-visual-wrap,html:is([lang="en"],[lang="tr"]) #investor-brief .investor-brief-visual-wrap{gap:20px!important}
 </style>
 <script id="luvva059-pitch-deck-natural-controller">
 (function(){
@@ -6381,15 +6432,15 @@ html[lang="ar"] #investor-brief > .luvva-pitch-deck-media{
 <style id="luvva036-english-position-and-arabic-nav-font-retouch">
 /* 036 — Position retouch only. English Partnership logos up 3cm; English Investor cover down 2cm.
    Arabic section layouts/content untouched; Arabic navigation font size is handled in luvva016 above. */
-html[lang="en"] #partnership .partnership-visual{
+html:is([lang="en"],[lang="tr"]) #partnership .partnership-visual{
   transform:translateY(-3cm)!important;
 }
-html[lang="en"] #investor-brief .investor-brief-visual{
+html:is([lang="en"],[lang="tr"]) #investor-brief .investor-brief-visual{
   margin-top:2cm!important;
 }
 @media(max-width:900px){
-  html[lang="en"] #partnership .partnership-visual{transform:none!important;}
-  html[lang="en"] #investor-brief .investor-brief-visual{margin-top:0!important;}
+  html:is([lang="en"],[lang="tr"]) #partnership .partnership-visual{transform:none!important;}
+  html:is([lang="en"],[lang="tr"]) #investor-brief .investor-brief-visual{margin-top:0!important;}
 }
 </style>
 
@@ -6466,7 +6517,7 @@ html.luvva-view-partnership #investor-brief{display:none!important;}
   #siteHeader{display:flex!important;align-items:center!important;gap:0!important;}
   #siteHeader .luvva-lang-logout-wrap{margin:0!important;display:flex!important;align-items:center!important;gap:7px!important;flex:0 0 auto!important;}
   #siteHeader .main-nav{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:8px!important;margin:0!important;}
-  html[lang="en"] #siteHeader .main-nav{margin-left:15mm!important;}
+  html:is([lang="en"],[lang="tr"]) #siteHeader .main-nav{margin-left:15mm!important;}
   html[lang="ar"] #siteHeader .main-nav{margin-right:15mm!important;}
 }
 /* Premium light: keep the existing ivory/gray/burgundy depth, add a restrained luminous core. */
@@ -6532,7 +6583,7 @@ html.luvva-view-partnership #investor-brief{display:none!important;}
   #siteHeader{display:flex!important;align-items:center!important;gap:0!important;}
   #siteHeader .luvva-lang-logout-wrap{order:0!important;flex:0 0 auto!important;margin:0!important;}
   #siteHeader #mainNav{order:1!important;flex:1 1 auto!important;display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:8px!important;}
-  html[lang="en"] #siteHeader #mainNav{direction:ltr!important;margin-left:15mm!important;margin-right:0!important;}
+  html:is([lang="en"],[lang="tr"]) #siteHeader #mainNav{direction:ltr!important;margin-left:15mm!important;margin-right:0!important;}
   html[lang="ar"] #siteHeader #mainNav{direction:rtl!important;margin-right:15mm!important;margin-left:0!important;}
 }
 </style>
@@ -6627,7 +6678,7 @@ html.luvva-view-partnership #investor-brief{display:none!important;}
 <style id="luvva073-actual-nav-order-only">
 @media (min-width:901px){
   #siteHeader #mainNav{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;}
-  html[lang="en"] #siteHeader #mainNav{direction:ltr!important;}
+  html:is([lang="en"],[lang="tr"]) #siteHeader #mainNav{direction:ltr!important;}
   html[lang="ar"] #siteHeader #mainNav{direction:rtl!important;}
 }
 </style>
@@ -6673,8 +6724,8 @@ html.luvva-view-partnership #investor-brief{display:none!important;}
 <style id="luvva075-english-key-label-fit-only">
 /* 075 — ENGLISH ONLY: keep every navigation label centered and contained inside its key. */
 @media (min-width:901px){
-  html[lang="en"] #siteHeader .main-nav{gap:7px!important;}
-  html[lang="en"] #siteHeader .main-nav>a{
+  html:is([lang="en"],[lang="tr"]) #siteHeader .main-nav{gap:7px!important;}
+  html:is([lang="en"],[lang="tr"]) #siteHeader .main-nav>a{
     box-sizing:border-box!important;
     min-width:0!important;
     max-width:none!important;
@@ -6688,16 +6739,16 @@ html.luvva-view-partnership #investor-brief{display:none!important;}
     word-break:keep-all!important;
     text-align:center!important;
   }
-  html[lang="en"] #siteHeader .main-nav>a[href="#human-centered"],
-  html[lang="en"] #siteHeader .main-nav>a[href="#legacy"],
-  html[lang="en"] #siteHeader .main-nav>a[href="#partnership"],
-  html[lang="en"] #siteHeader .main-nav>a.investor-button{
+  html:is([lang="en"],[lang="tr"]) #siteHeader .main-nav>a[href="#human-centered"],
+  html:is([lang="en"],[lang="tr"]) #siteHeader .main-nav>a[href="#legacy"],
+  html:is([lang="en"],[lang="tr"]) #siteHeader .main-nav>a[href="#partnership"],
+  html:is([lang="en"],[lang="tr"]) #siteHeader .main-nav>a.investor-button{
     font-size:clamp(7.2px,.52vw,9px)!important;
     padding-left:3px!important;
     padding-right:3px!important;
   }
-  html[lang="en"] #siteHeader .main-nav>a.cmt-button,
-  html[lang="en"] #siteHeader .main-nav>a.luvva-world-button{
+  html:is([lang="en"],[lang="tr"]) #siteHeader .main-nav>a.cmt-button,
+  html:is([lang="en"],[lang="tr"]) #siteHeader .main-nav>a.luvva-world-button{
     font-size:clamp(7.8px,.57vw,9.7px)!important;
   }
 }
@@ -6762,7 +6813,7 @@ html.luvva-view-partnership #investor-brief{display:none!important;}
   line-height:1.1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);backdrop-filter:blur(5px);
 }
 html[lang="ar"] #investor-brief .luvva-pitch-deck-stop-en{display:none!important}
-html[lang="en"] #investor-brief .luvva-pitch-deck-stop-ar{display:none!important}
+html:is([lang="en"],[lang="tr"]) #investor-brief .luvva-pitch-deck-stop-ar{display:none!important}
 @media(max-width:560px){
   #investor-brief .luvva-pitch-deck-media{width:calc(100vw - 28px)!important;max-width:calc(100vw - 28px)!important;}
   #investor-brief .luvva-pitch-deck-stop{bottom:10px;padding:6px 11px;font-size:11px}
