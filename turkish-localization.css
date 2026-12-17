@@ -1,0 +1,7 @@
+.luvva-tr-artwork{display:none!important}
+html[lang="tr"] .image-section .luvva-tr-artwork{display:block!important;width:min(100%,1100px);box-sizing:border-box;margin:0 auto 16px;padding:clamp(16px,3vw,32px);color:#5f1d2c;background:#fff7e9;border:1px solid #d7b375;border-radius:16px;text-align:left;line-height:1.6;font-family:Montserrat,Arial,sans-serif}
+html[lang="tr"] .luvva-tr-artwork h2{font-size:clamp(20px,4vw,34px);margin:0 0 12px;color:#79531f}
+html[lang="tr"] .luvva-tr-artwork p{margin:8px 0;font-size:clamp(14px,2vw,17px)}
+html[lang="tr"] #siteHeader #mainNav>a{overflow-wrap:anywhere!important;word-break:normal!important}
+.luvva-gateway-language{display:flex;justify-content:center;gap:8px;margin:0 auto 14px;flex-wrap:wrap}.luvva-gateway-language button{background:transparent;color:#f9ead0;border:1px solid #a47c39;border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:12px}.luvva-gateway-language button:focus-visible{outline:2px solid #fff1a8}
+html[lang="tr"] main>section.active-section.image-section{height:auto!important;min-height:0!important;overflow:visible!important}
