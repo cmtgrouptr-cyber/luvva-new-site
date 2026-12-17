@@ -210,31 +210,11 @@ const dict={
 };
 Object.assign(dict,{"Sign In":"Giriş yap","Verify and continue":"Doğrula ve devam et","Send verification code":"Doğrulama kodu gönder","You may request a new code now.":"Şimdi yeni bir kod isteyebilirsiniz.","Business Email Sign In":"Kurumsal e-posta ile giriş","Continue":"Devam et","Email":"E-posta","Enter your mobile number to receive a verification code by SMS.":"SMS ile doğrulama kodu almak için cep telefonu numaranızı girin.","Sign in with your business email and password.":"Kurumsal e-posta adresiniz ve şifrenizle giriş yapın.","Please complete the required fields.":"Lütfen zorunlu alanları doldurun.","Please verify your identity before sending your contact details.":"İletişim bilgilerinizi göndermeden önce kimliğinizi doğrulayın.","Sending…":"Gönderiliyor…","Sending securely…":"Güvenli şekilde gönderiliyor…","Information received securely.":"Bilgiler güvenli şekilde alındı.","Unable to send securely.":"Güvenli gönderim tamamlanamadı.","Opening…":"Açılıyor…","Please enter a valid mobile number.":"Lütfen geçerli bir cep telefonu numarası girin.","Requesting your SMS verification code…":"SMS doğrulama kodunuz isteniyor…","✓ Verification code sent. Enter the 6-digit code below.":"✓ Doğrulama kodu gönderildi. Aşağıdaki alana 6 haneli kodu girin.","Unable to send the SMS verification code.":"SMS doğrulama kodu gönderilemedi.","Please enter the 6-digit verification code.":"Lütfen 6 haneli doğrulama kodunu girin.","Verifying…":"Doğrulanıyor…","The verification code is incorrect or expired.":"Doğrulama kodu yanlış veya süresi dolmuş.","Please enter a valid email address.":"Lütfen geçerli bir e-posta adresi girin.","Enter the 6-digit code sent to your business email.":"Kurumsal e-posta adresinize gönderilen 6 haneli kodu girin.","Unable to send the email verification code.":"E-posta doğrulama kodu gönderilemedi.","Please enter the 6-digit email code.":"Lütfen 6 haneli e-posta kodunu girin.","The email code is incorrect or expired.":"E-posta kodu yanlış veya süresi dolmuş.","Please enter your LUVVA account password.":"Lütfen LUVVA hesap şifrenizi girin.","Sending code…":"Kod gönderiliyor…","✓ Verification code sent. Enter it below to continue.":"✓ Doğrulama kodu gönderildi. Devam etmek için aşağıya girin.","Google secure sign-in could not load. Check the connection and try again.":"Güvenli Google girişi yüklenemedi. Bağlantınızı kontrol edin ve yeniden deneyin.","Google verification failed. Please try again.":"Google doğrulaması başarısız. Lütfen yeniden deneyin.","Sign-in options":"Giriş seçenekleri"});
 const panels={
- "home": [
-  "İnsanlığı Merkeze Alan Yapay Zekânın Geleceği",
-  "Teknolojinin insani yönünün başladığı yer. CMT GROUP tarafından geliştirilen LUVVA, 33 yılı aşkın inovasyon deneyimini insan odaklı yapay zekâ ile buluşturur.",
-  "LUVVA ekosistemi: insanları birbirine bağlamak, korumak ve güçlendirmek için tasarlandı."
- ],
- "vision": [
-  "İnsanlığın Yeni Bölümü",
-  "İnsanlığı anlayan, koruyan ve onunla birlikte gelişen teknoloji. LUVVA'nın vizyonu; sevgiyle öğrenmek, hayal etmek ve üretmek, yaşamı desteklemek ve huzur içinde yaşamak üzerine kuruludur.",
-  "Tek bir kalp, güven, bağlantı ve dünya: insanları birbirine yakınlaştıran güvenilir bir yapay zekâ yol arkadaşı olmayı hedefliyoruz."
- ],
- "ecosystem": [
-  "Tek Ekosistem. Sonsuz Olanaklar.",
-  "LUVVA HOME — her ev için akıllı yaşam yol arkadaşı | LUVVA KIDS — sevgiyle büyüme ve neşeyle öğrenme | LUVVA HEALTH — kişisel sağlığı destekleme | LUVVA SENIORS — bize özen gösterenlere özen gösterme | LUVVA LEARN — bireye uyum sağlayan eğitim | LUVVA MOBILITY — daha akıllı ve güvenli yolculuklar | LUVVA BUSINESS — iş dünyasına akıllı çözümler | LUVVA WORLD — toplumları bağlayan daha iyi bir dünya.",
-  "Tek kalp, tek sistem, tek bağlantı, tek gelecek. İnsanları, cihazları ve hizmetleri bir araya getiren güvenilir bir yapay zekâ ekosistemi oluşturmayı hedefliyoruz."
- ],
- "human-centered": [
-  "Her İnsan İçin Tasarlandı. Özen Göstermek İçin Geliştirildi.",
-  "Çocuklar: öğrenme ve keşfetme. Öğrenciler: eğitim yolculuğunda destek. Yaşlılar: sağlık ve güvenliğe yönelik destek. Aileler: güçlü bağlar ve huzur. Profesyoneller: odaklanma ve başarı. Toplumlar: insanlığa hizmet eden köprüler.",
-  "Gerçek teknolojinin yalnızca cihaz ve yazılımlarda değil, insanı anlayarak ona sevgi ve zekâyla hizmet edebilme yeteneğinde olduğuna inanıyoruz."
- ],
- "legacy": [
-  "Kalpten Doğdu, Dünyayı Birbirine Yaklaştırmak İçin",
-  "Kalpten doğan teknoloji: sevgi ve zekâyı birleştiren sıcak bir gelecek. Sizi korumak, güçlendirmek, ihtiyaç duyduğunuzda yanınızda olmak, sizi anlamak ve doğal biçimde etkileşim kurmak için tasarlanmıştır.",
-  "Mesafeleri aşan insani bağlar kurmayı hedefliyoruz. Gerçek zekâ, ancak insanlıkla tamamlanır."
- ]
+ home:{title:"İnsanlığı Merkeze Alan Yapay Zekânın Geleceği",intro:"Teknolojinin insani yönünün başladığı yer.",image:"home.jpeg",alt:"LUVVA robotik yol arkadaşı, dünya ve akıllı kalp",items:[["33 yılı aşkın deneyim","İnovasyon ve güven."],["İnsan odaklı yapay zekâ","Duygusal bağ, zekâ ve güven."],["LUVVA ekosistemi","Bağ kurmak, korumak ve güçlendirmek."],["CMT GROUP","1993'ten bu yana teknoloji ve inovasyon."]]},
+ vision:{title:"İnsanlığın Yeni Bölümü",intro:"İnsanlığı anlayan, koruyan ve onunla birlikte gelişen teknoloji.",image:"vision.png",alt:"LUVVA ile etkileşim kuran aile",items:[["Öğrenmek","Sevgiyle büyümek."],["Başarmak","Hayal etmek ve üretmek."],["Özen göstermek","Bakım ve koruma."],["Yaşamın tadını çıkarmak","Huzurla yaşamak."]],closing:"Tek kalp, tek güven, tek bağlantı, tek dünya. İnsanları birbirine yakınlaştıran güvenilir bir yapay zekâ yol arkadaşı olmayı hedefliyoruz."},
+ ecosystem:{title:"Tek Ekosistem. Sonsuz Olanaklar.",intro:"Her şey bağlantılı, her şey akıllı, her şey tek bir kalpten.",image:"ecosystem.png",alt:"LUVVA ekosisteminin akıllı kalbi",items:[["LUVVA HOME","Her ev için akıllı yaşam yol arkadaşı."],["LUVVA KIDS","Sevgiyle büyümek, neşeyle öğrenmek."],["LUVVA HEALTH","Kişisel sağlık yolculuğuna destek."],["LUVVA SENIORS","Bize özen gösterenlere özen göstermek."],["LUVVA LEARN","Bireye uyum sağlayan eğitim."],["LUVVA MOBILITY","Daha akıllı, daha güvenli yolculuklar."],["LUVVA BUSINESS","İş dünyasına akıllı çözümler."],["LUVVA WORLD","Toplumları birbirine bağlamak, daha iyi bir dünya kurmak."]],closing:"Tek kalp, tek sistem, tek bağlantı, tek gelecek. İnsanları, cihazları ve hizmetleri bir araya getiren güvenilir bir yapay zekâ ekosistemi."},
+ "human-centered":{title:"Her İnsan İçin Tasarlandı. Özen Göstermek İçin Geliştirildi.",intro:"Tek bir zekâ, sonsuz deneyim. LUVVA insanı anlamayı, empatiyle uyum sağlamayı ve yaşamı her an desteklemeyi hedefler.",image:"human-centered.png",alt:"Farklı yaş ve yaşam alanlarından insanlarla LUVVA",items:[["Çocuklar","Öğrenmeye ve keşfetmeye ilham."],["Öğrenciler","Eğitim yolculuğunun her adımında akıllı destek."],["Yaşlılar","Sağlık ve güvenliğe yönelik destek."],["Aileler","Güçlü bağlar ve huzur."],["Profesyoneller","Odaklanma ve başarıya destek."],["Toplumlar","Köprüler kurmak, insanlığa hizmet etmek."]],closing:"Gerçek teknolojinin yalnızca cihaz ve yazılımlarda değil, insanı anlayarak ona sevgi ve zekâyla hizmet edebilme yeteneğinde olduğuna inanıyoruz."},
+ legacy:{title:"Kalpten Doğdu, Dünyayı Birbirine Yaklaştırmak İçin",intro:"Amaç taşıyan teknoloji, ruhu olan inovasyon.",image:"legacy.png",alt:"Altın kalp ve dünya ile LUVVA",items:[["Kalpten doğdu","Sevgi ve zekâ, sıcaklık ve yol arkadaşlığıyla dolu bir geleceğe ilham verir."],["Sizi korumak için","İhtiyaç duyduğunuzda yanınızda."],["Sizi güçlendirmek için","Yaşamınızı kendi yolunuzda sürdürmeniz için destek ve güven."],["Sizi anlamak için","Dinlemek, anlamak ve doğal biçimde etkileşim kurmak."],["Kalpleri yakınlaştırmak için","Mesafeleri aşan insani bağlar kurmak."]],closing:"Teknoloji kalple başlar. Gerçek zekâ ancak insanlıkla tamamlanır."}
 };
 const original=new Map(), attrs=new Map(), optionValues=new Set();
 let timer=0, active=false, observer;
@@ -269,10 +249,19 @@ function translate(root){
 function addPanels(){
  for(const [id,copy] of Object.entries(panels)){
   const sec=document.getElementById(id);if(!sec||sec.querySelector('.luvva-tr-artwork'))continue;
-  const card=document.createElement('div');card.className='luvva-tr-artwork';card.lang='tr';
-  const h=document.createElement('h2');h.textContent=copy[0];card.append(h);
-  for(const line of copy.slice(1)){const p=document.createElement('p');p.textContent=line.replace(/ \| /g,' • ');card.append(p);}
-  const img=sec.querySelector(':scope > img');if(img)sec.insertBefore(card,img);else sec.append(card);
+  const card=document.createElement('article');card.className='luvva-tr-artwork';card.lang='tr';
+  const h=document.createElement('h1');h.textContent=copy.title;card.append(h);
+  const intro=document.createElement('p');intro.className='luvva-tr-intro';intro.textContent=copy.intro;card.append(intro);
+  const visual=document.createElement('div');visual.className='luvva-tr-visual';visual.setAttribute('role','img');visual.setAttribute('aria-label',copy.alt);visual.style.backgroundImage='url("'+copy.image+'")';card.append(visual);
+  const grid=document.createElement('div');grid.className='luvva-tr-points';
+  for(const [title,description] of copy.items){const item=document.createElement('div'),heading=document.createElement('h2'),p=document.createElement('p');heading.textContent=title;p.textContent=description;item.append(heading,p);grid.append(item);}
+  card.append(grid);
+  if(copy.closing){const p=document.createElement('p');p.className='luvva-tr-closing';p.textContent=copy.closing;card.append(p);}
+  const details=document.createElement('details');details.className='luvva-tr-original';
+  const summary=document.createElement('summary');summary.textContent='İngilizce orijinal görseli göster';
+  const source=document.createElement('img');source.src=copy.image;source.loading='lazy';source.alt='İngilizce orijinal LUVVA görseli';
+  details.append(summary,source);card.append(details);
+  const img=sec.querySelector(':scope > img');if(img)sec.insertBefore(card,img);else sec.append(card);sec.classList.add('luvva-tr-ready');
  }
 }
 function refresh(){if(!active||document.documentElement.lang!=='tr')return;addPanels();translate(document.body);}

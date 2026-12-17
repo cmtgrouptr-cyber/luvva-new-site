@@ -321,8 +321,8 @@ html.luvva-story-return-prepaint #luvvaAuthBackdrop{display:none!important;visib
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="style.css?v=20260728-5-tr" rel="stylesheet">
-<link rel="stylesheet" href="turkish-localization.css?v=1">
-<script src="turkish-localization.js?v=1"></script>
+<link rel="stylesheet" href="turkish-localization.css?v=2">
+<script src="turkish-localization.js?v=2"></script>
 <link href="mobile-ui.css?v=20260829-3-tr" rel="stylesheet">
 <script defer src="ui-sound.js?v=20260829-3"></script>
 <!-- LUVVA V3 single-file styles -->
@@ -3467,7 +3467,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 </div>
 </div>
-<a class="luvva-world-button" href="luvva-pets-ar.pdf" onclick="this.href=document.documentElement.lang==='ar'?'luvva-pets-ar.pdf':'luvva-pets-en.pdf'" title="LUVVA PETS"><span class="luvva-world-en">LUVVA PETS</span><span class="luvva-world-ar"> LUVVA PETS</span></a>
+<a class="luvva-world-button" href="luvva-pets-ar.pdf" onclick="this.href=document.documentElement.lang==='ar'?'luvva-pets-ar.pdf':document.documentElement.lang==='tr'?'luvva-pets-tr.html':'luvva-pets-en.pdf'" title="LUVVA PETS"><span class="luvva-world-en">LUVVA PETS</span><span class="luvva-world-ar"> LUVVA PETS</span></a>
 <a class="cmt-button" href="about-cmt.html"><span class="cmt-story-en">CMT Story</span><span class="cmt-story-ar">قصة <span class="cmt-latin-mark">CMT</span></span></a>
 <button aria-controls="mainNav" aria-expanded="false" aria-label="Open menu" class="menu-toggle" id="menuToggle">
 <span></span><span></span><span></span>
@@ -3570,7 +3570,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
   <div class="luvva-pitch-deck-entry" id="pitch-deck-entry">
     <button class="luvva-pitch-deck-key" id="luvvaPitchDeckKey" type="button" aria-expanded="false" aria-controls="luvvaPitchDeckMedia">
-      <span class="luvva-pitch-deck-key-en" lang="en">Play Pitch Deck</span>
+      <span class="luvva-pitch-deck-key-en" lang="en">Play Pitch Deck</span><span class="luvva-tr-video-note" lang="tr"> (orijinal video)</span>
       <span class="luvva-pitch-deck-key-ar" lang="ar">تشغيل العرض</span>
       <span class="luvva-pitch-deck-arrow" aria-hidden="true">↓</span>
     </button>
@@ -5677,7 +5677,7 @@ html:is([lang="en"],[lang="tr"]) #investor-brief .investor-brief-en{justify-self
       try { ownerStoryBypass=sessionStorage.getItem('luvva_owner_website_bypass')==='1'; } catch (_) {}
       const cmtBase=arabic?"about-cmt-ar.html":lang==="Turkish"?"about-cmt-tr.html":"about-cmt.html";
       cmt.href=cmtBase+(ownerStoryBypass?"?luvva_owner_bypass=1":"");
-      cmt.innerHTML=arabic?'عن <span class="cmt-latin-mark">CMT</span>':'About <span class="cmt-latin-mark">CMT</span>';
+      cmt.innerHTML=arabic?'عن <span class="cmt-latin-mark">CMT</span>':lang==="Turkish"?'<span class="cmt-latin-mark">CMT</span> Hakkında':'About <span class="cmt-latin-mark">CMT</span>';
     }
 
     /* Arabic artwork: same sections and exact display geometry as English. */
@@ -5692,6 +5692,8 @@ html:is([lang="en"],[lang="tr"]) #investor-brief .investor-brief-en{justify-self
       const img=document.querySelector(`#${id} > img`);
       if(img) img.src=arabic?srcs[1]:srcs[0];
     });
+    const pets=document.querySelector("a.luvva-world-button");
+    if(pets)pets.href=arabic?"luvva-pets-ar.pdf":lang==="Turkish"?"luvva-pets-tr.html":"luvva-pets-en.pdf";
     const brief=document.querySelector(".investor-request-en");
     if(brief)brief.href=lang==="Turkish"?"executive-brief-tr.html":"executive-brief-en.html";
     if(lang==="Turkish"&&window.luvvaTurkish)window.luvvaTurkish.apply();
